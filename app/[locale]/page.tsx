@@ -33,10 +33,10 @@ export default function Home() {
       <Nav />
       <Hero />
       <Services />
-      <Portfolio />
-      <Products />
       <About />
       <Experience />
+      <Portfolio />
+      <Products />
       <Process />
       <Contact />
       <Footer />

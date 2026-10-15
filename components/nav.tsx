@@ -25,13 +25,12 @@ function SocialIcon({
       aria-label={label}
       whileTap={{ scale: 0.9 }}
     >
-      {/* Círculo de fondo que se expande desde el centro */}
-      <motion.span
-        className="absolute inset-0 rounded-full bg-foreground"
-        initial={{ scale: 0 }}
-        whileHover={{ scale: 1 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        style={{ originX: 0.5, originY: 0.5 }}
+      {/* Círculo de fondo que se expande desde el centro — CSS group-hover, no
+          whileHover propio: el ícono está encima (z-10) y tapa este span, así
+          que nunca recibiría su propio evento de hover. */}
+      <span
+        className="absolute inset-0 rounded-full bg-foreground scale-0 origin-center transition-transform duration-300 ease-out group-hover:scale-100"
+        aria-hidden
       />
       <motion.span
         className="relative z-10 text-foreground group-hover:text-background transition-colors duration-300"

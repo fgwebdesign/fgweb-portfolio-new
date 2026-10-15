@@ -35,11 +35,8 @@
   "hero": {
     "title": "fgwebdesign.dev",
     "services": [
-      "SaaS Software Development",
-      "Full Stack Engineering",
-      "React Native Applications",
-      "Software Quality Assurance",
-      "Test Automation Engineering"
+      "Manual & Automation QA",
+      "Full Stack Development"
     ],
     "description": "Building SaaS products, web platforms and mobile apps for companies in Uruguay and Latin America — from architecture to production. Robust code, solid integrations and quality built into every release.",
     "seoTagline": "full stack developer & qa engineer · montevideo, uruguay",
