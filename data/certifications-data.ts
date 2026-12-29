@@ -28,6 +28,13 @@ export const certificationTypeLabels: Record<CertificationType, LocalizedText> =
 
 export const certificationsData: Certification[] = [
   {
+    id: 'software-tester-profesional',
+    title: { es: 'Tester Profesional de Software', en: 'Professional Software Tester' },
+    institution: 'Centro de Ensayos de Software - Facultad de Ingeniería',
+    year: '2026',
+    type: 'certification',
+  },
+  {
     id: 'react-js',
     title: { es: 'React JS', en: 'React JS' },
     institution: 'Coderhouse',
@@ -57,9 +64,9 @@ export const certificationsData: Certification[] = [
   },
   {
     id: 'software-tester',
-    title: { es: 'Software Tester', en: 'Software Tester' },
-    institution: 'Centro de Ensayo de Software - Facultad de Ingeniería',
-    year: '2022',
+    title: { es: 'Tester de Software', en: 'Software Tester' },
+    institution: 'Centro de Ensayos de Software - Facultad de Ingeniería',
+    year: '2023 - 2024',
     type: 'certification',
   },
   {
@@ -73,7 +80,7 @@ export const certificationsData: Certification[] = [
     id: 'development-web',
     title: { es: 'Desarrollo Web', en: 'Web Development' },
     institution: 'Coderhouse',
-    year: '2021',
+    year: '2022',
     type: 'course',
   },
   {
