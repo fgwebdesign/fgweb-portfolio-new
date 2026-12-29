@@ -294,6 +294,24 @@
           "Player mobile app",
           "Live TV display"
         ]
+      },
+      {
+        "id": "mesway",
+        "title": "Mesway",
+        "tagline": "Your online orders, on your own site",
+        "year": "2026",
+        "category": "SaaS · Food & Beverage",
+        "stack": "Next.js, React, TypeScript, Tailwind CSS",
+        "role": "Full Stack Development & Product Design",
+        "description": "Mesway gives every restaurant its own online ordering site, with a custom domain, a self-updating menu and a kitchen panel showing orders in real time. No per-order commission and payments go straight to the venue's account. Live in production with three clients in Uruguay.",
+        "features": [
+          "Own site & domain",
+          "Live kitchen panel",
+          "Delivery zones on a map",
+          "Mercado Pago",
+          "Coupons & reservations",
+          "Sales reports"
+        ]
       }
     ]
   },

@@ -85,7 +85,10 @@ function ProductImageFrame({
       transition={{ duration: 0.65, ease: EASE }}
       whileHover={{ y: -4 }}
     >
-      <div className="relative aspect-[4/3] w-full">
+      <div
+        className={`relative w-full ${meta.aspect ? '' : 'aspect-[4/3]'} ${meta.bordered ? 'border border-foreground/10 shadow-[0_8px_32px_rgba(0,0,0,0.06)]' : ''}`}
+        style={meta.aspect ? { aspectRatio: meta.aspect } : undefined}
+      >
         <Image
           src={meta.image}
           alt={title}

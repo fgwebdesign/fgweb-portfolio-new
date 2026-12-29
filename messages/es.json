@@ -294,6 +294,24 @@
           "App móvil del jugador",
           "Pantalla TV en vivo"
         ]
+      },
+      {
+        "id": "mesway",
+        "title": "Mesway",
+        "tagline": "Tus pedidos online, en tu propio sitio",
+        "year": "2026",
+        "category": "SaaS · Gastronomía",
+        "stack": "Next.js, React, TypeScript, Tailwind CSS",
+        "role": "Desarrollo Full Stack y Diseño de Producto",
+        "description": "Mesway le da a cada local gastronómico su propio sitio de pedidos online, con dominio propio, menú que se actualiza solo y un panel de cocina con pedidos en tiempo real. Sin comisión por pedido y con cobros directos a la cuenta del local. Ya en producción con tres clientes en Uruguay.",
+        "features": [
+          "Sitio propio con dominio",
+          "Panel de cocina en vivo",
+          "Zonas de delivery en mapa",
+          "Mercado Pago",
+          "Cupones y reservas",
+          "Reportes de ventas"
+        ]
       }
     ]
   },
