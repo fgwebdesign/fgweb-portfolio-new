@@ -7,7 +7,7 @@ export const siteConfig = {
   favicon: '/favicon.svg',
   author: 'Felipe Gutiérrez',
   telephone: '+59892033831',
-  email: 'hello@fgwebdesign.dev',
+  email: 'fgwebdesign0@gmail.com',
   address: {
     locality: 'Montevideo',
     country: 'Uruguay',

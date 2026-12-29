@@ -9,7 +9,7 @@
 Portfolio personal y profesional de **Felipe Gutiérrez** (`felipegutierrez.dev`), posicionado como **Full Stack Developer & QA Engineer** con foco en **SaaS**, plataformas web y apps mobile. El sitio es una landing page de una sola página (single-page) con secciones ancladas, bilingüe (ES/EN), con animaciones sutiles y estética **minimalista blanco y negro**.
 
 - **Dominio / marca:** `felipegutierrez.dev` (rebrand desde FG Web Designs)
-- **Email de contacto:** `hello@felipegutierrez.dev`
+- **Email de contacto:** `fgwebdesign0@gmail.com`
 - **Ubicación SEO:** Montevideo, Uruguay — audiencia Uruguay, Latinoamérica e internacional
 - **Enfoque:** Mostrar servicios, portfolio, productos propios (SaaS), experiencia y contacto con un diseño editorial y animaciones con propósito — nunca decorativas por decorar.
 

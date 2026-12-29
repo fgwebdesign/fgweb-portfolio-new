@@ -4,7 +4,7 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const CONTACT_RECIPIENT = process.env.CONTACT_EMAIL_TO ?? 'hello@fgwebdesign.dev';
+const CONTACT_RECIPIENT = process.env.CONTACT_EMAIL_TO ?? 'fgwebdesign0@gmail.com';
 const CONTACT_SENDER = process.env.CONTACT_EMAIL_FROM ?? 'fgwebdesign.dev <onboarding@resend.dev>';
 
 export type ContactFormPayload = {
