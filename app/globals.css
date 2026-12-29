@@ -75,3 +75,8 @@ select,
   }
 }
 
+
+/* Preloader: se omite antes del primer paint en visitas repetidas */
+html[data-preloader='skip'] #preloader {
+  display: none;
+}

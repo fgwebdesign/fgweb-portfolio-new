@@ -11,6 +11,7 @@ import { HeroSkillsWindow } from './hero-skills-window';
 import { HeroProfileWindow } from './hero-profile-window';
 import { HeroPortraitPhoto } from './hero-portrait-photo';
 import { HERO_SEQUENCE } from '@/data/hero-sequence';
+import { usePreloaderRevealed } from '@/lib/preloader-store';
 
 const EASE = HERO_SEQUENCE.ease;
 
@@ -30,9 +31,11 @@ export function Hero() {
   const title = t('title');
   const services = t.raw('services') as string[];
 
+  // La secuencia arranca cuando el preloader empieza a salir
+  const preloaderRevealed = usePreloaderRevealed();
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    if (preloaderRevealed) setMounted(true);
+  }, [preloaderRevealed]);
 
   const handleTitleComplete = useCallback(() => {
     setTitleTyped(true);

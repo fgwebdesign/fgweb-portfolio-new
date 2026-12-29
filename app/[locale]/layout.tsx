@@ -5,6 +5,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
+import { Preloader } from "@/components/preloader";
+import { PRELOADER_SEEN_KEY } from "@/lib/preloader-key";
 import { WhatsAppChat } from "@/components/whatsapp-chat";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics } from "@/components/seo/analytics";
@@ -131,13 +133,23 @@ export default async function LocaleLayout({
   const htmlLang = locale === 'es' ? 'es-UY' : 'en';
 
   return (
-    <html lang={htmlLang} className={`${inter.variable} ${manrope.variable} h-full antialiased`}>
+    <html lang={htmlLang} suppressHydrationWarning className={`${inter.variable} ${manrope.variable} h-full antialiased`}>
       <body className="min-h-full bg-background text-foreground overflow-x-hidden">
+        {/* Omite el preloader antes del primer paint (visita repetida / reduced motion) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('${PRELOADER_SEEN_KEY}')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.preloader='skip'}}catch(e){}`,
+          }}
+        />
+        <noscript>
+          <style>{`#preloader{display:none!important}`}</style>
+        </noscript>
         <Analytics />
         <VercelAnalytics />
         <JsonLd locale={locale} description={t('jsonLdDescription')} />
         <NextIntlClientProvider messages={messages}>
           <SmoothScrollProvider>
+            <Preloader />
             {children}
             <WhatsAppChat />
           </SmoothScrollProvider>

@@ -32,6 +32,9 @@
     "menu": "Menu",
     "close": "Close"
   },
+  "preloader": {
+    "loading": "Loading"
+  },
   "hero": {
     "title": "fgwebdesign.dev",
     "services": [
