@@ -38,7 +38,7 @@ export function Preloader() {
   const [gone, setGone] = useState(false);
 
   const count = useMotionValue(0);
-  const label = useTransform(count, (v) => Math.round(v).toString().padStart(3, '0'));
+  const label = useTransform(count, (v) => Math.round(v).toString());
   const progress = useTransform(count, (v) => v / 100);
 
   // Decide si se muestra: una vez por sesión y no con reduced motion
