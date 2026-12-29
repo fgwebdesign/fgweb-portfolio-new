@@ -385,7 +385,7 @@ Sección editorial para productos SaaS propios. Layout texto izquierda / imagen 
 
 Categorías filtrables en UI: **Todos / Landing / E-commerce / Catálogo**.
 
-Stats en About: 5+ años, 38+ proyectos, 24+ clientes, 3+ países.
+Stats en About: 5+ años, 38+ proyectos, 24+ clientes, 3+ países. Debajo, bloque "Formación" con los diplomas del CES (`data/about-certifications.ts`, imágenes en `public/certifications/`, textos en `about.certifications`). Las imágenes tienen el número de CI tapado: no publicar versiones sin tapar.
 
 ---
 

@@ -2,7 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { motion } from 'motion/react';
+import Image from 'next/image';
 import { CountUp } from './count-up';
+import { getAboutCertificationMeta } from '@/data/about-certifications';
 
 export function About() {
   const t = useTranslations('about');
@@ -11,6 +13,14 @@ export function About() {
     value: string;
     suffix: string;
     label: string;
+  }>;
+
+  const certifications = t.raw('certifications.items') as Array<{
+    id: string;
+    title: string;
+    institution: string;
+    period: string;
+    alt: string;
   }>;
 
   return (
@@ -161,6 +171,74 @@ export function About() {
               />
             </motion.div>
           ))}
+        </div>
+
+        {/* Formación: diplomas */}
+        <div className="mt-24 lg:mt-32">
+          <motion.div
+            className="flex items-center gap-4 mb-8 lg:mb-16"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="w-12 lg:w-16 h-px bg-foreground/30" />
+            <h3 className="text-xs lg:text-sm uppercase tracking-[0.25em] text-foreground/40 font-medium">
+              {t('certifications.label')}
+            </h3>
+          </motion.div>
+
+          <ul className="grid md:grid-cols-2 gap-12 lg:gap-12">
+            {certifications.map((cert, index) => {
+              const meta = getAboutCertificationMeta(cert.id);
+              if (!meta) return null;
+
+              return (
+                <motion.li
+                  key={cert.id}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-100px' }}
+                  transition={{ duration: 0.8, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <a
+                    href={meta.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/cert block"
+                  >
+                    <motion.div
+                      className="relative overflow-hidden border border-foreground/10 shadow-[0_8px_32px_rgba(0,0,0,0.06)]"
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <Image
+                        src={meta.image}
+                        alt={cert.alt}
+                        width={meta.width}
+                        height={meta.height}
+                        loading="lazy"
+                        quality={90}
+                        className="w-full h-auto transition-transform duration-700 group-hover/cert:scale-[1.02]"
+                        sizes="(max-width: 768px) 92vw, 45vw"
+                      />
+                      <span className="absolute bottom-4 right-4 bg-background/95 backdrop-blur-sm px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] font-medium border border-foreground/10 opacity-0 group-hover/cert:opacity-100 transition-opacity duration-300">
+                        {t('certifications.view')}
+                      </span>
+                    </motion.div>
+
+                    <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+                      <p className="text-lg lg:text-2xl font-bold tracking-tight">{cert.title}</p>
+                      <p className="text-xs lg:text-sm uppercase tracking-[0.15em] text-foreground/50 tabular-nums">
+                        {cert.period}
+                      </p>
+                    </div>
+                    <p className="mt-2 text-sm text-foreground/50">{cert.institution}</p>
+                  </a>
+                </motion.li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

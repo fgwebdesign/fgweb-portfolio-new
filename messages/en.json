@@ -343,7 +343,27 @@
         "suffix": "+",
         "label": "Countries"
       }
-    ]
+    ],
+    "certifications": {
+      "label": "Education",
+      "view": "View diploma",
+      "items": [
+        {
+          "id": "tester-profesional",
+          "title": "Professional Software Tester",
+          "institution": "Software Testing Center (CES) · Faculty of Engineering, UdelaR",
+          "period": "Mar – Dec 2026",
+          "alt": "Professional Software Tester diploma, Software Testing Center, 2026"
+        },
+        {
+          "id": "tester",
+          "title": "Software Tester",
+          "institution": "Software Testing Center (CES) · Faculty of Engineering, UdelaR",
+          "period": "Jul 2023 – Jul 2024",
+          "alt": "Software Tester diploma, Software Testing Center, 2024"
+        }
+      ]
+    }
   },
   "skills": {
     "title": "Skills",

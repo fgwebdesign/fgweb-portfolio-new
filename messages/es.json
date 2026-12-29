@@ -343,7 +343,27 @@
         "suffix": "+",
         "label": "Países"
       }
-    ]
+    ],
+    "certifications": {
+      "label": "Formación",
+      "view": "Ver diploma",
+      "items": [
+        {
+          "id": "tester-profesional",
+          "title": "Tester Profesional de Software",
+          "institution": "Centro de Ensayos de Software (CES) · Facultad de Ingeniería, UdelaR",
+          "period": "Mar – Dic 2026",
+          "alt": "Diploma Tester Profesional de Software, Centro de Ensayos de Software, 2026"
+        },
+        {
+          "id": "tester",
+          "title": "Tester de Software",
+          "institution": "Centro de Ensayos de Software (CES) · Facultad de Ingeniería, UdelaR",
+          "period": "Jul 2023 – Jul 2024",
+          "alt": "Diploma Tester de Software, Centro de Ensayos de Software, 2024"
+        }
+      ]
+    }
   },
   "skills": {
     "title": "Habilidades",
