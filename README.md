@@ -1,4 +1,4 @@
-# Felipe Gutiérrez Portfolio — felipegutierrez.dev
+# Felipe Gutiérrez Portfolio — fgwebdesign.dev
 
 Portfolio minimal blanco y negro construido con Next.js 15, TypeScript y animaciones de alto impacto.
 

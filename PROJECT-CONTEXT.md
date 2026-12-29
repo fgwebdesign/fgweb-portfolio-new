@@ -1,4 +1,4 @@
-# Contexto del Proyecto — felipegutierrez.dev Portfolio
+# Contexto del Proyecto — fgwebdesign.dev Portfolio
 
 > **Para agentes de IA:** Lee este archivo antes de modificar código. Es la fuente de verdad sobre arquitectura, diseño, convenciones y decisiones del proyecto.
 
@@ -6,9 +6,9 @@
 
 ## 1. Qué es este proyecto
 
-Portfolio personal y profesional de **Felipe Gutiérrez** (`felipegutierrez.dev`), posicionado como **Full Stack Developer & QA Engineer** con foco en **SaaS**, plataformas web y apps mobile. El sitio es una landing page de una sola página (single-page) con secciones ancladas, bilingüe (ES/EN), con animaciones sutiles y estética **minimalista blanco y negro**.
+Portfolio personal y profesional de **Felipe Gutiérrez** (`fgwebdesign.dev`), posicionado como **Full Stack Developer & QA Engineer** con foco en **SaaS**, plataformas web y apps mobile. El sitio es una landing page de una sola página (single-page) con secciones ancladas, bilingüe (ES/EN), con animaciones sutiles y estética **minimalista blanco y negro**.
 
-- **Dominio / marca:** `felipegutierrez.dev` (rebrand desde FG Web Designs)
+- **Dominio / marca:** `fgwebdesign.dev` (URL canónica con `www`; el apex redirige a `www`)
 - **Email de contacto:** `fgwebdesign0@gmail.com`
 - **Ubicación SEO:** Montevideo, Uruguay — audiencia Uruguay, Latinoamérica e internacional
 - **Enfoque:** Mostrar servicios, portfolio, productos propios (SaaS), experiencia y contacto con un diseño editorial y animaciones con propósito — nunca decorativas por decorar.
@@ -69,6 +69,7 @@ fgweb-new-portfolio/
 │   ├── seo/
 │   │   ├── json-ld.tsx         # Schema.org Person + WebSite + ProfessionalService
 │   │   └── analytics.tsx       # GA4 + GSC verification (env vars)
+│   ├── preloader.tsx           # Preloader (contador + cortina); el hero espera a que salga
 │   ├── nav.tsx                 # Nav fijo, menú fullscreen, scroll programático
 │   ├── hero.tsx                # Hero orquestado (ver § Hero)
 │   ├── hero-*.tsx              # Background, ventanas, spotlight, corner shapes
@@ -171,7 +172,7 @@ Stats:      2.5rem mobile → clamp(3rem, 6vw, 6rem) desktop
 Nav:        0.8125rem, letter-spacing 0.12em, uppercase
 ```
 
-- H1 Hero usa `lowercase`, `font-black`, `tracking-[-0.03em]` (dominio `felipegutierrez.dev`).
+- H1 Hero usa `lowercase`, `font-black`, `tracking-[-0.03em]` (dominio `fgwebdesign.dev`).
 - Cuerpo usa `line-height: 1.6` (`leading-relaxed`).
 - CTAs y labels: `uppercase`, `tracking-[0.15em]`, `text-sm`.
 
@@ -244,7 +245,7 @@ Fuente de verdad: **`data/hero-sequence.ts`**.
 
 1. **Fondo** (`HeroMinimalBackground`) — trazos SVG + formas 3D en esquinas
 2. **Ventana `skills.ts`** — arriba izquierda, `enter: 0.35s`
-3. **Título** — `DomainTypewriter` de `felipegutierrez.dev`, `enter: 0.45s`, `charSpeed: 72`
+3. **Título** — `DomainTypewriter` de `fgwebdesign.dev`, `enter: 0.45s`, `charSpeed: 72`
 4. **Tras completar título** (offsets `afterTitle`):
    - Ventana `profile.ts` — `afterTitle: 0.1s`, `shellDelay: 0.06s`
    - Typewriter de servicios — `afterTitle: 0.22s`
@@ -254,6 +255,7 @@ Fuente de verdad: **`data/hero-sequence.ts`**.
 
 ### Detalles técnicos
 
+- **Preloader:** `components/preloader.tsx` + `lib/preloader-store.ts`. El hero no arranca (`mounted`) hasta que el preloader empieza a salir. Se muestra una vez por sesión (`lib/preloader-key.ts`), se omite con reduced motion y bloquea el scroll (incl. Lenis) mientras está activo.
 - **Profile window** siempre montada; visibilidad con `active={showProfile}` en `<MacWindow>` (evita remount y desincronización).
 - **Contenido de MacWindow** entra con `contentDelayAfterShell` (~42% del shell), no al inicio del shell.
 - **H1** aparece al montar; solo el typewriter tiene delay de entrada (no duplicar delay en `motion.h1`).
@@ -359,7 +361,7 @@ Rediseñado con: logo, contacto (email/tel), redes, navegación por secciones, c
 
 ### Products
 
-Sección editorial para productos SaaS propios. Layout texto izquierda / imagen derecha con bleed. Actualmente: **Matchly** (`/products/matchlyproduct.png`).
+Sección editorial para productos SaaS propios. Layout texto izquierda / imagen derecha con bleed. Actualmente: **Matchly** (`/products/matchlyproduct.png`) y **Mesway** (`/products/mesway-reportes.png`, pedidos online para locales gastronómicos de Uruguay, 3 clientes en producción). Imágenes planas (sin mockup) usan `bordered` + `aspect` en `data/products-data.ts`.
 
 ---
 
@@ -415,7 +417,7 @@ Stats en About: 5+ años, 38+ proyectos, 24+ clientes, 3+ países.
 - Fase 5: Portfolio con filtro por categoría (11 proyectos)
 - Fase 8: CountUp animado
 - Fase 9: SEO y metadatos (JSON-LD, OG, favicon, ES default, LATAM keywords)
-- **Extra:** Rebrand a `felipegutierrez.dev`, sección Products, footer rediseñado, mobile responsive, nav fixes (Lenis scroll), copy SaaS/QA profesional
+- **Extra:** Sección Products, footer rediseñado, mobile responsive, nav fixes (Lenis scroll), copy SaaS/QA profesional
 
 ### Pendientes (opcionales)
 - **Fase 6:** Shader WebGL de agua/ripple (React Three Fiber) — solo desktop
