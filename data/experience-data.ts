@@ -23,6 +23,19 @@ export function localize(text: LocalizedText, locale: Locale): string {
 
 export const experienceData: ExperienceJob[] = [
   {
+    id: 'ucontact',
+    role: { es: 'Quality Assurance Engineer', en: 'Quality Assurance Engineer' },
+    company: 'Ucontact by net2phone',
+    logo: '/companies/ucontact.png',
+    period: { es: '2024 - Actual', en: '2024 - Present' },
+    location: { es: 'Uruguay', en: 'Uruguay' },
+    description: {
+      es: 'Actualmente me encuentro trabajando como Software Quality Assurance Engineer en la empresa Ucontact by net2phone, encargado de la creación y ejecución de casos de prueba, reporte de errores y áreas de mejora. Además, soy responsable de la automatización de pruebas y la integración de herramientas de QA en el flujo de trabajo de desarrollo.',
+      en: 'Currently working as a Software Quality Assurance Engineer at Ucontact by net2phone, responsible for creating and executing test cases, reporting bugs and areas for improvement. Additionally, I am responsible for test automation and the integration of QA tools into the development workflow.',
+    },
+    skills: ['GitHub', 'SalesForce', 'Javascript', 'Visual Studio Code', 'Termius', 'Postman', 'Confluence', 'MySQL Workbench'],
+  },
+  {
     id: 'felipegutierrez-dev',
     role: { es: 'Fundador & Desarrollador Full Stack', en: 'Founder & Full Stack Developer' },
     company: 'fgwebdesign.dev',
@@ -46,19 +59,6 @@ export const experienceData: ExperienceJob[] = [
       en: 'Worked as a contractor for Practia company, responsible for frontend feature development with technologies such as React Js, Next Js, Tailwind CSS, among others.',
     },
     skills: ['React Js', 'Next Js', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'Git', 'GitHub', 'Figma', 'Confluence', 'MySQL Workbench', 'Postman', 'JIRA'],
-  },
-  {
-    id: 'ucontact',
-    role: { es: 'Quality Assurance Engineer', en: 'Quality Assurance Engineer' },
-    company: 'Ucontact by net2phone',
-    logo: '/companies/ucontact.png',
-    period: { es: '2024 - Actual', en: '2024 - Present' },
-    location: { es: 'Uruguay', en: 'Uruguay' },
-    description: {
-      es: 'Actualmente me encuentro trabajando como Software Quality Assurance Engineer en la empresa Ucontact by net2phone, encargado de la creación y ejecución de casos de prueba, reporte de errores y áreas de mejora. Además, soy responsable de la automatización de pruebas y la integración de herramientas de QA en el flujo de trabajo de desarrollo.',
-      en: 'Currently working as a Software Quality Assurance Engineer at Ucontact by net2phone, responsible for creating and executing test cases, reporting bugs and areas for improvement. Additionally, I am responsible for test automation and the integration of QA tools into the development workflow.',
-    },
-    skills: ['GitHub', 'SalesForce', 'Javascript', 'Visual Studio Code', 'Termius', 'Postman', 'Confluence', 'MySQL Workbench'],
   },
   {
     id: 'nareia',
@@ -130,7 +130,7 @@ export const experienceData: ExperienceJob[] = [
     role: { es: 'Frontend Developer', en: 'Frontend Developer' },
     company: 'E-Commerce Full',
     logo: '/companies/ecommercefull.jpeg',
-    period: { es: '2021 - 2021', en: '2021 - 2021' },
+    period: { es: 'Ago 2021 - Dic 2021', en: 'Aug 2021 - Dec 2021' },
     location: { es: 'Uruguay', en: 'Uruguay' },
     description: {
       es: "Desarrollador Front-End para los clientes de la empresa como: Zapatería TOTO, WATCHME, Carter's, entre otros. Maquetador de sitios e-commerce, encargado del área de marketing y redes sociales.",
