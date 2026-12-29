@@ -76,7 +76,7 @@ select,
 }
 
 
-/* Preloader: se omite antes del primer paint en visitas repetidas */
+/* Preloader: se omite antes del primer paint con reduced motion */
 html[data-preloader='skip'] #preloader {
   display: none;
 }

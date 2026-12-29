@@ -255,7 +255,7 @@ Fuente de verdad: **`data/hero-sequence.ts`**.
 
 ### Detalles técnicos
 
-- **Preloader:** `components/preloader.tsx` + `lib/preloader-store.ts`. El hero no arranca (`mounted`) hasta que el preloader empieza a salir. Se muestra una vez por sesión (`lib/preloader-key.ts`), se omite con reduced motion y bloquea el scroll (incl. Lenis) mientras está activo.
+- **Preloader:** `components/preloader.tsx` + `lib/preloader-store.ts`. El hero no arranca (`mounted`) hasta que el preloader empieza a salir. Se muestra en cada carga/recarga de página (no en navegación interna, p. ej. cambio de idioma), se omite con reduced motion y bloquea el scroll (incl. Lenis) mientras está activo.
 - **Profile window** siempre montada; visibilidad con `active={showProfile}` en `<MacWindow>` (evita remount y desincronización).
 - **Contenido de MacWindow** entra con `contentDelayAfterShell` (~42% del shell), no al inicio del shell.
 - **H1** aparece al montar; solo el typewriter tiene delay de entrada (no duplicar delay en `motion.h1`).

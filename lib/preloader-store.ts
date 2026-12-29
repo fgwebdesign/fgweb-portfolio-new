@@ -10,6 +10,11 @@ export function markPreloaderRevealed() {
   listeners.forEach((l) => l());
 }
 
+/** true si el preloader ya corrió en esta carga de página (navegación interna, p. ej. cambio de idioma) */
+export function isPreloaderRevealed() {
+  return revealed;
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => {

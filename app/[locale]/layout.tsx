@@ -6,7 +6,6 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { Preloader } from "@/components/preloader";
-import { PRELOADER_SEEN_KEY } from "@/lib/preloader-key";
 import { WhatsAppChat } from "@/components/whatsapp-chat";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics } from "@/components/seo/analytics";
@@ -135,10 +134,10 @@ export default async function LocaleLayout({
   return (
     <html lang={htmlLang} suppressHydrationWarning className={`${inter.variable} ${manrope.variable} h-full antialiased`}>
       <body className="min-h-full bg-background text-foreground overflow-x-hidden">
-        {/* Omite el preloader antes del primer paint (visita repetida / reduced motion) */}
+        {/* Omite el preloader antes del primer paint con reduced motion */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem('${PRELOADER_SEEN_KEY}')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.preloader='skip'}}catch(e){}`,
+            __html: `try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.preloader='skip'}}catch(e){}`,
           }}
         />
         <noscript>

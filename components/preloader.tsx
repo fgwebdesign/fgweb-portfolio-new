@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { animate, motion, useMotionValue, useTransform } from 'motion/react';
 import { useLenis } from '@/components/providers/smooth-scroll-provider';
-import { markPreloaderRevealed } from '@/lib/preloader-store';
-import { PRELOADER_SEEN_KEY } from '@/lib/preloader-key';
+import { isPreloaderRevealed, markPreloaderRevealed } from '@/lib/preloader-store';
 
 const MIN_DURATION_MS = 1400;
 const MAX_WAIT_MS = 4000;
@@ -25,14 +24,9 @@ function waitForLoad() {
   return Promise.all([fonts, windowLoad]);
 }
 
-/** Una vez por sesión y nunca con reduced motion (mismo criterio que el script inline del layout) */
+/** Se muestra en cada carga de página; no con reduced motion ni en navegaciones internas (cambio de idioma) */
 function shouldSkip() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-  try {
-    return sessionStorage.getItem(PRELOADER_SEEN_KEY) === '1';
-  } catch {
-    return false;
-  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches || isPreloaderRevealed();
 }
 
 export function Preloader() {
@@ -74,9 +68,6 @@ export function Preloader() {
       toNinetyNine.stop();
       animate(count, 100, { duration: 0.3, ease: 'easeOut' }).then(() => {
         if (cancelled) return;
-        try {
-          sessionStorage.setItem(PRELOADER_SEEN_KEY, '1');
-        } catch {}
         setExiting(true);
         timers.push(setTimeout(markPreloaderRevealed, REVEAL_OFFSET_MS));
       });
